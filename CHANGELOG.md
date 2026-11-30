@@ -7,6 +7,17 @@ via [GoReleaser](https://goreleaser.com/) on every tagged release.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.11](https://github.com/Wikid82/Hermes/compare/v0.3.10...v0.3.11) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update charmbracelet/x/ansi to v0.12.0 ([0efbaea](https://github.com/Wikid82/Hermes/commit/0efbaeabcec782e0dba578f183c5a46438b19cca))
+* **deps:** update CodeQL action versions to v4.39.5 ([7cda7fa](https://github.com/Wikid82/Hermes/commit/7cda7faafc94c79fdd2aa1e758d2716c861c9bcd))
+* **deps:** update lefthook to v2.2.3 and add script for managing Go modules ([745cd4d](https://github.com/Wikid82/Hermes/commit/745cd4d78726d510eb0c93210a87728fd559319a))
+* **deps:** update lefthook to version 2.2.4 ([9a69938](https://github.com/Wikid82/Hermes/commit/9a69938a6ca9ac34c10fcb41feeedc05228057f3))
+* **deps:** update zensical to version 0.1.4 in requirements.txt ([adbe367](https://github.com/Wikid82/Hermes/commit/adbe36787067f829cef1d425608d71cd72190789))
+
 ## [0.3.10](https://github.com/Wikid82/Hermes/compare/v0.3.9...v0.3.10) (2026-11-23)
 
 
