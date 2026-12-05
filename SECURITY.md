@@ -1,0 +1,115 @@
+# Security Policy
+
+## Supported Versions
+
+Hermes is pre-1.0. Security fixes are released for the latest minor line only.
+
+| Version        | Supported |
+| -------------- | --------- |
+| 0.3.x (latest) | Yes       |
+| < 0.3          | No        |
+
+## Reporting a Vulnerability
+
+Report vulnerabilities privately through
+[GitHub private vulnerability reporting](https://github.com/Wikid82/Hermes/security/advisories/new).
+Please do not open a public issue, pull request or discussion for a suspected vulnerability.
+
+Include a description, reproduction steps, an impact assessment and, where possible, a
+non-destructive proof of concept. Do not include real tokens, webhook URLs or keys.
+
+- We will acknowledge your report within **48 hours**.
+- We will provide a remediation timeline within **7 days**.
+- Please allow **90 days** from the initial report before public disclosure.
+- Reporters are credited in release notes, with their consent.
+- We do not pursue legal action against good-faith security researchers.
+
+## Scope
+
+Hermes is a library: the host application supplies configuration, stores credentials and decides
+where notifications go. Areas of particular interest:
+
+**Outbound dispatch (`transport.Wrapper`)**
+
+- The destination URL, and each redirect target, goes through a `URLValidator`. URLs with
+  userinfo, fragments, or `token`, `auth`, `apikey` or `api_key` query parameters are rejected.
+- The built-in `DefaultURLValidator` requires HTTPS unless plain HTTP is explicitly allowed, and
+  rejects private (RFC 1918 and IPv6 unique local), loopback, link-local, multicast, unspecified,
+  `0.0.0.0/8` and `240.0.0.0/4` addresses, whether given literally or returned by DNS. It is not a
+  list of every special-purpose range.
+- It does **not** re-check the address at connection time, so it does not stop DNS rebinding, and
+  the default `*http.Client` adds no SSRF hardening. Hosts that accept untrusted destinations
+  should supply their own `WithClientFactory` and `WithURLValidator`.
+- A host that replaces either of those owns the SSRF policy it supplies.
+
+**Credentials in providers**
+
+- Provider credentials are supplied by the host in each `Config`; Hermes has no storage of its own.
+- Some provider APIs put the secret in the URL (Discord and Slack webhook URLs, the Telegram bot
+  token in the path) or in the request body (Pushover). Gotify and ntfy send their token in a
+  request header; Web Push sends a signed VAPID token, not the private key. Treat provider
+  configuration as secret.
+- When a request fails in transit, `transport.Wrapper` returns a generic reason instead of the
+  underlying error, which could contain the destination URL. Error responses from a provider may
+  include a short excerpt of the provider's own error message.
+
+`providers/email` does not use `transport.Wrapper`: SMTP delivery is the host's `Mailer`.
+
+## Known vulnerabilities
+
+**None known as of 2026-12-05.** govulncheck 1.10.0, Grype 0.122.1, Trivy 0.76.2 and Semgrep
+1.188.0 reported no findings at any severity, and nothing is suppressed.
+
+| ID (CVE/GHSA) | Package | Version | Severity | Fix status | Ships to consumers | Suppressed | Reason | Review by |
+| ------------- | ------- | ------- | -------- | ---------- | ------------------ | ---------- | ------ | --------- |
+
+This list is maintained by hand and reflects the date above. Newer results appear in each run of the
+[Security Scan workflow](https://github.com/Wikid82/Hermes/actions/workflows/security-scan.yml).
+
+Limits of that result:
+
+- "Ships to consumers" matters because the library's packages import no third-party modules. The
+  requirements in `go.mod` come from the development-only `lefthook` tool directive. They are not
+  compiled into your build, although scanners that read the module graph may still list them.
+- The documentation site's Python requirements pin only the direct dependency, so its transitive
+  dependencies are not covered.
+
+### How findings are listed and suppressed
+
+1. Every known finding gets a row above, at every severity, whether or not it blocks CI. "Ships to
+   consumers" is checked per finding (for Go modules, with `go list -deps ./...`).
+2. If a fix exists, the dependency is upgraded. It is not suppressed.
+3. A Critical or High finding with no available fix may be suppressed in
+   [`.grype.yaml`](.grype.yaml) and/or [`.trivyignore.yaml`](.trivyignore.yaml), with a reason and a
+   review date. Once that date passes, CI fails until the entry is renewed or removed.
+4. CI fails if a suppressed ID has no row in this section.
+5. Rows and suppressions are removed once a fixed version is in use.
+
+## Security Scanning
+
+| Scanner | What it checks | Fails the build on |
+| ------- | -------------- | ------------------ |
+| [govulncheck](https://go.dev/doc/security/vuln/) | Known Go vulnerabilities, including the standard library | Vulnerabilities the code calls |
+| Semgrep (`p/golang`, `p/secrets`) | Static analysis and committed secrets | ERROR (high) severity |
+| Grype | Known vulnerabilities in dependencies | High and Critical |
+| Trivy (filesystem mode) | Known vulnerabilities in dependencies, and secrets | High and Critical |
+| CodeQL | Static analysis of Go code | Any unsuppressed result |
+
+The first four run in `.github/workflows/security-scan.yml` on pushes and pull requests to `main`
+and `development`, weekly, and on demand. Their results, including lower severities, are uploaded to
+GitHub code scanning. A scanner that errors fails its job.
+
+### Scanner integrity
+
+Every scanner version is pinned. Where a signature is checked, a failure fails the job before the
+scanner runs.
+
+| Scanner | Delivered as | Signature checked in CI |
+| ------- | ------------ | ----------------------- |
+| Trivy | Image pinned by digest | Yes. `cosign verify` on the image, requiring the certificate identity of Trivy's release workflow at the matching tag, issued by GitHub Actions. |
+| Grype | Release tarball at a pinned version | Yes. `cosign verify-blob` on Anchore's checksums file, requiring the identity of Grype's release workflow on `main`, issued by GitHub Actions; the tarball must then match its SHA-256 in that file. |
+| Semgrep | Image pinned by digest | No. No cosign signature is published for the image. |
+| govulncheck | Go module at a pinned version | No cosign signature check. Installed with `go install`, which verifies modules against the Go checksum database by default. |
+
+CodeQL runs separately. Its Go extractor can lag behind the Go version in `go.mod`, in which case a
+passing run has not analysed the code.
