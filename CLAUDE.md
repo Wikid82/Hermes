@@ -53,7 +53,7 @@ that's a sign the seam is wrong — stop and reconsider the interface instead.
 Scaled down from Charon's much larger surface because none of it applies to a small,
 dependency-free Go library with a single maintainer:
 
-- No Trivy / GORM security scans — no SQL, no web-facing surface of its own.
+- No GORM security scans — no SQL, no web-facing surface of its own.
 - No Playwright / E2E — no frontend, no UI. The agent roster below has no `frontend-dev` or
   `playwright-dev` equivalent for the same reason.
 - No Docker build — this ships as a Go module via `go get`, not a binary or image. The `devops`
@@ -138,7 +138,12 @@ never arrives on its own.
 ## CI / Release
 
 - CI (`.github/workflows/ci.yml`): `go build`, `go vet`, `staticcheck`, `go test` + coverage gate,
-  on every push/PR. Nothing heavier.
+  on every push/PR. Nothing heavier in this workflow; scanners live in their own.
+- Security scan (`.github/workflows/security-scan.yml`, CI only): govulncheck blocks on called
+  vulnerabilities, Semgrep on ERROR, Grype and Trivy (`fs`) on High/Critical; all upload SARIF.
+  Every known finding is listed in `SECURITY.md`. Suppress only findings with no available fix, in
+  `.grype.yaml` / `.trivyignore.yaml`, with a reason and review date. Scanner pins are bumped by
+  Renovate as `chore:`.
 - CodeQL (`.github/workflows/codeql.yml`): `go` only — this repo has no JS/TS source, so don't
   re-add `javascript-typescript` to the matrix. Go setup points at the root `go.mod`/`go.sum`
   (unlike Charon, there is no `backend/` subdirectory here). Findings gate logic lives in
