@@ -7,6 +7,20 @@ via [GoReleaser](https://goreleaser.com/) on every tagged release.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.12](https://github.com/Wikid82/Hermes/compare/v0.3.11...v0.3.12) (2026-12-07)
+
+
+### Bug Fixes
+
+* **ci:** update step-security/harden-runner to version 2.24.0 ([2ffdd6d](https://github.com/Wikid82/Hermes/commit/2ffdd6d436026d30bfa0543e3012e359879e554e))
+* **deps:** update evilmartians/lefthook to version 2.3.0 ([fb4d585](https://github.com/Wikid82/Hermes/commit/fb4d58595f8d25ea4c5c98c81b4036d82099a24c))
+* **deps:** update evilmartians/lefthook to version 2.3.1 ([8b2aa8b](https://github.com/Wikid82/Hermes/commit/8b2aa8bbb43833378fa353d0188f252dc1e7845e))
+* **deps:** update kaptinlin/jsonschema to version 0.9.11 and add update script ([f632873](https://github.com/Wikid82/Hermes/commit/f632873a714285fba34caea96aa063a76fd4419d))
+* **deps:** update kaptinlin/jsonschema to version 0.9.12 ([4c51943](https://github.com/Wikid82/Hermes/commit/4c51943b2a4d1922feb3fa3f1b29a46382ebac7d))
+* **deps:** update spf13/afero to version 1.16.0 and add update script ([9dd64f3](https://github.com/Wikid82/Hermes/commit/9dd64f37c8fe433c5c1979a02982906cca6967d5))
+* **deps:** update spf13/afero to version 1.16.1 ([26f84ff](https://github.com/Wikid82/Hermes/commit/26f84ffad6375e9f744202415b837bc5f7710cd8))
+* **deps:** update zensical to version 0.1.5 ([1bf5672](https://github.com/Wikid82/Hermes/commit/1bf56722e38dd5bc0465db9baf7befc595ceb1c0))
+
 ## [0.3.11](https://github.com/Wikid82/Hermes/compare/v0.3.10...v0.3.11) (2026-11-30)
 
 
