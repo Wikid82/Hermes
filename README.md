@@ -233,6 +233,11 @@ browser push, not a relay) with no Apprise equivalent, not a straight port — s
 the `Sender` interface and per-package structure here are deliberately shaped so that's additive
 later, not a breaking rework.
 
+## Security
+
+See [SECURITY.md](./SECURITY.md) for how to report a vulnerability privately, the known
+vulnerabilities list, and what the built-in SSRF protection does and does not cover.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).

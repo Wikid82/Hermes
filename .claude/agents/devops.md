@@ -13,7 +13,7 @@ releases, and dependency bumps land safely.
 
 - **MANDATORY**: Read `CLAUDE.md` before starting, especially the "CI / Release" and "Commit
   Conventions" sections.
-- Workflows: `.github/workflows/ci.yml`, `codeql.yml`, `release-please.yml`,
+- Workflows: `.github/workflows/ci.yml`, `codeql.yml`, `security-scan.yml`, `release-please.yml`,
   `promote-dev-to-main.yml`, `propagate-main-to-development.yml`.
 - Release: `.goreleaser.yaml` (tag-triggered, changelog + GitHub release only — no binaries).
 - Versioning: `release-please-config.json` / `.release-please-manifest.json`, driven by
@@ -62,8 +62,9 @@ releases, and dependency bumps land safely.
 
 <constraints>
 
-- **NO DOCKER**: Do not introduce a Dockerfile, container build step, or Trivy scan — this module
-  has no deployable artifact.
+- **NO DOCKER**: Do not introduce a Dockerfile, container build step, or image scan — this module
+  has no deployable artifact. (`security-scan.yml` only runs pinned, verified or digest-pinned
+  scanners against the source tree.)
 - **RELEASE-TRIGGERING PREFIXES ARE DELIBERATE**: Don't "fix" a `deps:` or `feat:` commit to
   `chore:` (or vice versa) without understanding it changes whether a release ships.
 - **FOREGROUND EXECUTION ONLY** (see `CLAUDE.md`): Run builds, `goreleaser` reproductions, and any
