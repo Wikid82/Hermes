@@ -15,7 +15,7 @@
   "dependencyDashboard": {
     "enabled": true
   },
-  "dependencyDashboardApproval": true,
+  "dependencyDashboardApproval": false,
   "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
   "labels": ["dependencies"],
