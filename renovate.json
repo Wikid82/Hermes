@@ -59,7 +59,7 @@
         "indirect"
       ],
       "enabled": true,
-      "dependencyDashboardApproval": true
+      "dependencyDashboardApproval": false
     },
     {
       "description": "Indirect Go dependencies: patch and minor only. Major bumps of transitive modules are the most likely to break the build, so they are left to the direct dependency that pulls them in.",
@@ -72,7 +72,8 @@
       "matchUpdateTypes": [
         "major"
       ],
-      "enabled": false
+      "enabled": false,
+      "automerge": true
     },
     {
       "description": "Group GitHub Actions non-major updates into one PR",
