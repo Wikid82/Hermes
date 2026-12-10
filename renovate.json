@@ -104,8 +104,8 @@
       "automerge": true
     },
     {
-      "description": "Group npm non-major updates into one PR",
-      "matchManagers": ["npm"],
+      "description": "Group golang non-major updates into one PR",
+      "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "semanticCommitType": "fix(deps)",
       "groupName": "npm-non-major",
