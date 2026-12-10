@@ -39,7 +39,7 @@ env:
   # renovate: datasource=github-releases depName=sigstore/cosign
   COSIGN_VERSION: v3.1.6
   # renovate: datasource=go depName=golang.org/x/vuln
-  GOVULNCHECK_VERSION: v1.10.0
+  GOVULNCHECK_VERSION: v1.11.0
   # renovate: datasource=docker depName=semgrep/semgrep
   SEMGREP_IMAGE: semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
   # renovate: datasource=github-releases depName=anchore/grype
