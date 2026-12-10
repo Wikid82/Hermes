@@ -28,7 +28,7 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "dependencyDashboardApproval": false,
-    "automerge": false,
+    "automerge": true,
     "labels": ["security", "vulnerability"]
   },
   "customManagers": [
@@ -103,11 +103,11 @@
       "automerge": true
     },
     {
-      "description": "Group npm non-major updates into one PR",
-      "matchManagers": ["npm"],
+      "description": "Group golang non-major updates into one PR",
+      "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "groupName": "npm-non-major",
-      "groupSlug": "npm-non-major",
+      "groupName": "gomod-non-major",
+      "groupSlug": "gomod-non-major",
       "semanticCommitType": "fix(deps)",
       "automerge": true
     },
