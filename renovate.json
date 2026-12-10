@@ -22,7 +22,7 @@
   "minimumReleaseAge": null,
   "rebaseWhen": "auto",
   "rangeStrategy": "bump",
-  "automerge": false,
+  "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": true,
   "vulnerabilityAlerts": {
@@ -85,7 +85,7 @@
     {
       "description": "GitHub Actions bumps are CI-only — they don't change the published module, so keep them as chore: (non-releasable) rather than deps: (cuts a release).",
       "matchManagers": ["github-actions"],
-      "semanticCommitType": "chore",
+      "semanticCommitType": "chore(deps)",
       "automerge": true
     },
     {
@@ -93,31 +93,32 @@
       "matchManagers": ["pip_requirements"],
       "matchFileNames": ["docs-site/requirements.txt"],
       "matchPackageNames": ["zensical"],
-      "semanticCommitType": "chore"
+      "semanticCommitType": "chore(deps)",
+      "automerge": true
     },
     {
       "description": "Security scanner pins are CI-only tooling, so keep bumps as chore: (non-releasable) rather than deps: (cuts a release).",
       "matchManagers": ["custom.regex"],
       "matchFileNames": [".github/workflows/security-scan.yml"],
-      "semanticCommitType": "chore",
+      "semanticCommitType": "chore(deps)",
       "automerge": true
     },
     {
       "description": "Group golang non-major updates into one PR",
       "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "groupName": "gomod-non-major",
-      "groupSlug": "gomod-non-major",
       "semanticCommitType": "fix(deps)",
+      "groupName": "npm-non-major",
+      "groupSlug": "npm-non-major",
       "automerge": true
     },
     {
       "description": "Group Dockerfile base image non-major updates into one PR",
       "matchManagers": ["dockerfile"],
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "semanticCommitType": "fix(deps)",
       "groupName": "dockerfile-non-major",
       "groupSlug": "dockerfile-non-major",
-      "semanticCommitType": "fix(deps)",
       "automerge": true
     },
     {
