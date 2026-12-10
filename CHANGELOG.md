@@ -7,6 +7,13 @@ via [GoReleaser](https://goreleaser.com/) on every tagged release.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.3.13](https://github.com/Wikid82/Hermes/compare/v0.3.12...v0.3.13) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** disable dependency dashboard approval ([d2d3f47](https://github.com/Wikid82/Hermes/commit/d2d3f47cd9707102d43580b60bb626d84ad88c06))
+
 ## [0.3.12](https://github.com/Wikid82/Hermes/compare/v0.3.11...v0.3.12) (2026-12-07)
 
 
